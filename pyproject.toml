@@ -1,0 +1,69 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "python-wssei"
+dynamic = ["version"]
+description = "Cliente Python não oficial da API REST do SEI (módulo mod-wssei)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Bruno Martins" }]
+keywords = ["sei", "wssei", "mod-wssei", "processo eletronico", "api", "rest"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Natural Language :: Portuguese (Brazilian)",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Typing :: Typed",
+]
+dependencies = ["requests>=2.31"]
+
+[project.urls]
+Source = "https://github.com/brunomartins03/python-wssei"
+Changelog = "https://github.com/brunomartins03/python-wssei/blob/main/CHANGELOG.md"
+Issues = "https://github.com/brunomartins03/python-wssei/issues"
+
+[dependency-groups]
+dev = [
+    "mypy",
+    "pytest",
+    "responses",
+    "ruff",
+    "types-requests",
+]
+
+[tool.hatch.version]
+path = "src/wssei/__init__.py"
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "CHANGELOG.md"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/wssei"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+extend-exclude = ["*.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+strict = true
+files = ["src", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "integration: testes contra uma instância real do SEI (exigem as variáveis SEI_*)",
+]
