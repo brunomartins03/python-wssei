@@ -12,7 +12,7 @@ from .exceptions import (
 )
 from .models import Anexo, Pagina, Resposta, Sessao, paginar
 
-__version__ = "0.0.0"  # x-release-please-version
+__version__ = "0.1.0"  # x-release-please-version
 
 __all__ = [
     "SEI",
